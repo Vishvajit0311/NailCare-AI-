@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nail Disease Detection</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="logo">NAIL DISEASE DETECTION</div>
+    <nav>
+      <ul>
+        <li><a href="#home" class="nav-link">HOME</a></li>
+        <li><a href="#about" class="nav-link">ABOUT</a></li>
+        <li><a href="#models-employed" class="nav-link">MODELS</a></li>
+        <li><a href="#nail-disease-prediction" class="nav-link">PREDICTION</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="page-section hero-section">
+      <div class="hero-content">
+        <h1>Welcome to a Smarter Way to Diagnose</h1>
+        <p>Utilize our AI-powered system to get quick, reliable insights into nail health, helping you take the first step towards a better diagnosis.</p>
+        <a href="#nail-disease-prediction" class="cta-button">Predict Now</a>
+      </div>
+    </section>
+
+    <section id="about" class="page-section about-section">
+      <div class="container about-container">
+        <div class="about-image reveal">
+          <img src="/static/images/doctor1.png" alt="Doctor Image">
+        </div>
+        <div class="about-content reveal">
+          <h2 class="section-title">ABOUT US</h2>
+          <p>
+            Our AI-powered system revolutionizes the triage process by analyzing nail images to predict various systemic and dermatological diseases. This innovation provides doctors with a powerful tool for faster and more accurate diagnoses, saving valuable time and improving patient care. The system works by segmenting the nail and extracting key features like color, shape, and texture to identify potential health issues.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="models-employed" class="page-section models-section">
+      <div class="container">
+        <h2 class="section-title">AI Models Powering Our Project</h2>
+        <p class="section-subtitle">Leveraging state-of-the-art transfer learning for superior accuracy.</p>
+        <div class="models-container">
+          <div class="model-card reveal">
+            <div class="card-icon"></div>
+            <h3>VGG16</h3>
+            <p>
+              A deep convolutional neural network known for its simple and uniform architecture, which makes it highly effective for image classification tasks.
+            </p>
+          </div>
+          <div class="model-card reveal">
+            <div class="card-icon"></div>
+            <h3>RESNET50</h3>
+            <p>
+              ResNet50 utilizes residual learning to train extremely deep networks, overcoming the vanishing gradient problem and achieving high performance.
+            </p>
+          </div>
+          <div class="model-card reveal">
+            <div class="card-icon"></div>
+            <h3>INCEPTIONV3</h3>
+            <p>
+              An efficient model that uses inception modules to capture features at various scales, reducing computational cost while maintaining accuracy.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="nail-disease-prediction" class="page-section upload-section"> 
+      <div class="container">
+        <h2 class="section-title">Predict Nail Disease</h2>
+        <p class="section-subtitle">Upload a clear image of a nail to get an instant prediction.</p>
+        <form id="uploadForm" action="/predict" method="POST" enctype="multipart/form-data">
+          <label for="fileInput" class="custom-file-upload">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-upload"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span>Select Image</span>
+            <input type="file" name="file" id="fileInput" accept="image/*" required hidden />
+          </label>
+          <button type="submit" class="predict-btn">Predict</button>
+        </form>
+        
+        <div class="result" id="result">
+          <div id="uploaded-image-container"></div>
+          <div id="prediction-result"></div>
+          <div id="loading-spinner" class="spinner hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-section">
+      <div class="container footer-container">
+        <div class="footer-col">
+          <h4>Reach at..</h4>
+          <p>📍 Location</p>
+          <p>📞 Call +01 1234567890</p>
+          <p>✉️ demo@gmail.com</p>
+          <div class="social-icons">
+            <span>🌐</span>
+            <span>🐦</span>
+            <span>💼</span>
+            <span>📸</span>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>About</h4>
+          <p>
+            Our AI system provides relief to overworked doctors by streamlining the triage process through nail disease detection.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Links</h4>
+          <p><a href="#home">Home</a></p>
+          <p><a href="#about">About</a></p>
+          <p><a href="#nail-disease-prediction">Prediction</a></p>
+        </div>
+        <div class="footer-col newsletter-col">
+          <h4>Newsletter</h4>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Enter email" required />
+            <button type="submit" class="subscribe-button">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nail Disease Detection. All Rights Reserved.</p>
+      </div>
+    </footer>
+  </main>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
